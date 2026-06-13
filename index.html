@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechMart — Маркетплейс</title>
+    <link rel="stylesheet" href="./main.css" />
+    <style></style>
+  </head>
+  <body>
+    <!-- REGISTRATION OVERLAY -->
+    <div id="reg-overlay">
+      <div class="reg-bg-orb"></div>
+      <div class="reg-bg-orb"></div>
+      <div class="reg-bg-orb"></div>
+      <div class="reg-card">
+        <div id="reg-progress"></div>
+        <div class="reg-logo">
+          <div class="reg-logo-icon">🛒</div>
+          <div class="reg-logo-text">Tech<span>Mart</span></div>
+        </div>
+        <h1 class="reg-title">Добро пожаловать!</h1>
+        <p class="reg-subtitle">
+          Создайте аккаунт и начните покупки уже сейчас
+        </p>
+        <div class="reg-field">
+          <label>Имя</label>
+          <input
+            type="text"
+            id="reg-name"
+            placeholder="Введите ваше имя"
+            autocomplete="given-name"
+          />
+          <div class="reg-error-msg" id="err-name">Пожалуйста, введите имя</div>
+        </div>
+        <div class="reg-field">
+          <label>Фамилия</label>
+          <input
+            type="text"
+            id="reg-surname"
+            placeholder="Введите вашу фамилию"
+            autocomplete="family-name"
+          />
+          <div class="reg-error-msg" id="err-surname">
+            Пожалуйста, введите фамилию
+          </div>
+        </div>
+        <button class="reg-btn" id="reg-btn" onclick="handleRegister()">
+          Начать покупки →
+        </button>
+        <p class="reg-terms">
+          Нажимая кнопку, вы соглашаетесь с
+          <a href="#">условиями</a> использования и
+          <a href="#">политикой</a> конфиденциальности
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN SITE -->
+    <div id="main-site">
+      <!-- TOAST CONTAINER -->
+      <div id="toast-container"></div>
+      <!-- BACK TO TOP -->
+      <button id="back-to-top" onclick="scrollToTop()">↑</button>
+      <!-- CART OVERLAY -->
+      <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+      <!-- CART DRAWER -->
+      <div id="cart-drawer">
+        <div class="cart-header">
+          <div class="cart-title">
+            🛒 Корзина
+            <span
+              id="cart-count-badge"
+              style="font-size: 14px; color: var(--text2)"
+            ></span>
+          </div>
+          <button class="cart-close" onclick="closeCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items-list">
+          <div style="text-align: center; padding: 40px; color: var(--text2)">
+            <div style="font-size: 48px; margin-bottom: 16px">🛒</div>
+            <div>Корзина пуста</div>
+          </div>
+        </div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span class="cart-total-label">Итого:</span>
+            <span class="cart-total-value" id="cart-total">0 сум</span>
+          </div>
+          <button class="cart-checkout-btn" onclick="checkout()">
+            Оформить заказ
+          </button>
+        </div>
+      </div>
+
+      <!-- PRODUCT MODAL -->
+      <div class="modal-overlay" id="product-modal">
+        <div class="modal">
+          <button class="modal-close-btn" onclick="closeModal()">✕</button>
+          <div class="modal-body">
+            <div class="modal-img"><img id="modal-img" src="" alt="" /></div>
+            <div class="modal-info">
+              <div class="modal-brand" id="modal-brand"></div>
+              <div class="modal-name" id="modal-name"></div>
+              <div class="modal-price" id="modal-price"></div>
+              <div class="modal-desc" id="modal-desc"></div>
+              <div
+                style="display: flex; gap: 6px; margin-bottom: 16px"
+                id="modal-stars"
+              ></div>
+              <button class="modal-add-btn" id="modal-add-btn">
+                Добавить в корзину
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE MENU -->
+      <div class="mobile-menu" id="mobile-menu">
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('all');
+            closeMobileMenu();
+          "
+        >
+          🏠 Главная
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('phones');
+            closeMobileMenu();
+          "
+        >
+          📱 Смартфоны
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('tablets');
+            closeMobileMenu();
+          "
+        >
+          📟 Планшеты
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('laptops');
+            closeMobileMenu();
+          "
+        >
+          💻 Ноутбуки
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('tvs');
+            closeMobileMenu();
+          "
+        >
+          📺 Телевизоры
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('appliances');
+            closeMobileMenu();
+          "
+        >
+          🏠 Бытовая техника
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('furniture');
+            closeMobileMenu();
+          "
+        >
+          🛋️ Мебель
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('audio');
+            closeMobileMenu();
+          "
+        >
+          🎧 Аудио
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('cameras');
+            closeMobileMenu();
+          "
+        >
+          📷 Фото и видео
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('gaming');
+            closeMobileMenu();
+          "
+        >
+          🎮 Игры
+        </div>
+        <div
+          class="mobile-menu-item"
+          onclick="
+            filterCategory('accessories');
+            closeMobileMenu();
+          "
+        >
+          ⌚ Аксессуары
+        </div>
+      </div>
+
+      <!-- NAV -->
+      <nav id="navbar">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-icon">🛒</div>
+          <div class="nav-logo-name">Tech<span>Mart</span></div>
+        </a>
+        <div class="nav-search">
+          <span class="nav-search-icon">🔍</span>
+          <input
+            type="text"
+            placeholder="Поиск товаров..."
+            id="search-input"
+            oninput="liveSearch()"
+            onblur="setTimeout(() => hideSearch(), 200)"
+          />
+          <div class="nav-search-results" id="search-results"></div>
+        </div>
+        <div class="nav-actions">
+          <button
+            class="nav-btn nav-btn-ghost"
+            onclick="showToast('Раздел в разработке', 'info')"
+          >
+            ❤️ Избранное
+          </button>
+          <button class="cart-btn" onclick="openCart()">
+            🛒
+            <span class="cart-count" id="cart-badge" style="display: none"
+              >0</span
+            >
+          </button>
+          <div
+            class="user-avatar"
+            id="user-avatar-nav"
+            onclick="showToast('Профиль пользователя', 'info')"
+          >
+            ?
+          </div>
+          <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- CATEGORY NAV -->
+      <div class="cat-nav">
+        <div class="cat-nav-inner">
+          <div
+            class="cat-nav-item active"
+            onclick="
+              filterCategory('all');
+              setActiveCat(this);
+            "
+          >
+            🏠 Все товары
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('phones');
+              setActiveCat(this);
+            "
+          >
+            📱 Смартфоны
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('tablets');
+              setActiveCat(this);
+            "
+          >
+            📟 Планшеты
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('laptops');
+              setActiveCat(this);
+            "
+          >
+            💻 Ноутбуки
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('tvs');
+              setActiveCat(this);
+            "
+          >
+            📺 Телевизоры
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('appliances');
+              setActiveCat(this);
+            "
+          >
+            🏠 Бытовая техника
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('furniture');
+              setActiveCat(this);
+            "
+          >
+            🛋️ Мебель
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('audio');
+              setActiveCat(this);
+            "
+          >
+            🎧 Аудио
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('cameras');
+              setActiveCat(this);
+            "
+          >
+            📷 Фото
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('gaming');
+              setActiveCat(this);
+            "
+          >
+            🎮 Игры
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('accessories');
+              setActiveCat(this);
+            "
+          >
+            ⌚ Аксессуары
+          </div>
+          <div
+            class="cat-nav-item"
+            onclick="
+              filterCategory('smart');
+              setActiveCat(this);
+            "
+          >
+            🏡 Умный дом
+          </div>
+        </div>
+      </div>
+
+      <!-- MARQUEE -->
+      <div class="marquee-section">
+        <div class="marquee-track" id="marquee-track">
+          <div class="marquee-item">📱 iPhone 16 Pro Max <span>NEW</span></div>
+          <div class="marquee-item">💻 MacBook Air M3 <span>-15%</span></div>
+          <div class="marquee-item">🎧 AirPods Pro 3 <span>HOT</span></div>
+          <div class="marquee-item">📺 Samsung QLED 8K <span>NEW</span></div>
+          <div class="marquee-item">
+            🎮 PlayStation 5 Pro <span>В наличии</span>
+          </div>
+          <div class="marquee-item">
+            ⌚ Apple Watch Ultra 3 <span>-20%</span>
+          </div>
+          <div class="marquee-item">📷 Sony Alpha A7R VI <span>NEW</span></div>
+          <div class="marquee-item">🏠 Dyson V15 <span>-25%</span></div>
+          <div class="marquee-item">
+            📱 Samsung Galaxy S25 Ultra <span>HOT</span>
+          </div>
+          <div class="marquee-item">
+            💻 Lenovo ThinkPad X1 Carbon <span>-10%</span>
+          </div>
+          <div class="marquee-item">📱 iPhone 16 Pro Max <span>NEW</span></div>
+          <div class="marquee-item">💻 MacBook Air M3 <span>-15%</span></div>
+          <div class="marquee-item">🎧 AirPods Pro 3 <span>HOT</span></div>
+          <div class="marquee-item">📺 Samsung QLED 8K <span>NEW</span></div>
+          <div class="marquee-item">
+            🎮 PlayStation 5 Pro <span>В наличии</span>
+          </div>
+          <div class="marquee-item">
+            ⌚ Apple Watch Ultra 3 <span>-20%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid-bg"></div>
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span> Новые поступления 2025
+            </div>
+            <h1 class="hero-title">
+              Лучшая техника<br />по лучшим
+              <span class="gradient-text">ценам</span>
+            </h1>
+            <p class="hero-desc">
+              Смартфоны, ноутбуки, мебель, бытовая техника и тысячи других
+              товаров с быстрой доставкой по всему Узбекистану.
+            </p>
+            <div class="hero-actions">
+              <button
+                class="hero-btn hero-btn-primary"
+                onclick="
+                  document
+                    .getElementById('products-section')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+              >
+                🛒 Смотреть каталог
+              </button>
+              <button
+                class="hero-btn hero-btn-secondary"
+                onclick="filterCategory('phones')"
+              >
+                📱 Смартфоны
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat-value" id="stat-products">100+</div>
+                <div class="hero-stat-label">Товаров</div>
+              </div>
+              <div>
+                <div class="hero-stat-value" id="stat-brands">100+</div>
+                <div class="hero-stat-label">Брендов</div>
+              </div>
+              <div>
+                <div class="hero-stat-value" id="stat-customers">100+</div>
+                <div class="hero-stat-label">Клиентов</div>
+              </div>
+              <div>
+                <div class="hero-stat-value" id="stat-reviews">100+</div>
+                <div class="hero-stat-label">Отзывов</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-device-showcase">
+              <div class="hero-device">
+                <img
+                  src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=200&q=80"
+                  alt="iPhone"
+                />
+                <div class="hero-device-price">от 3 999 000 сум</div>
+                <div class="hero-device-name">iPhone 16 Pro</div>
+              </div>
+              <div class="hero-device">
+                <img
+                  src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200&q=80"
+                  alt="Laptop"
+                />
+                <div class="hero-device-price">от 8 500 000 сум</div>
+                <div class="hero-device-name">MacBook Air</div>
+              </div>
+              <div class="hero-device">
+                <img
+                  src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?w=200&q=80"
+                  alt="Tablet"
+                />
+                <div class="hero-device-price">от 2 200 000 сум</div>
+                <div class="hero-device-name">iPad Pro</div>
+              </div>
+              <div class="hero-device">
+                <img
+                  src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80"
+                  alt="Watch"
+                />
+                <div class="hero-device-price">от 1 800 000 сум</div>
+                <div class="hero-device-name">Apple Watch</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNERS -->
+      <div class="banner-grid" style="margin-bottom: 60px">
+        <div class="banner banner-main" onclick="filterCategory('phones')">
+          <img
+            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80"
+            class="banner-img"
+            alt=""
+          />
+          <div>
+            <div class="banner-tag purple">Хит продаж</div>
+            <div class="banner-title">Смартфоны<br />нового уровня</div>
+            <div class="banner-sub">
+              Последние модели от Apple, Samsung, Xiaomi
+            </div>
+            <button class="banner-cta">Смотреть все →</button>
+          </div>
+        </div>
+        <div class="banner-side-grid">
+          <div class="banner banner-side" onclick="filterCategory('laptops')">
+            <div class="banner-tag green">Новинки</div>
+            <div class="banner-side-title">Ноутбуки 2025</div>
+            <div class="banner-side-sub">MacBook, Dell, Lenovo, HP</div>
+          </div>
+          <div
+            class="banner banner-side"
+            onclick="filterCategory('furniture')"
+            style="background: linear-gradient(135deg, #1a1a2e, #2d1b3d)"
+          >
+            <div class="banner-tag pink">Скидки до 40%</div>
+            <div class="banner-side-title">Мебель для дома</div>
+            <div class="banner-side-sub">Диваны, кровати, столы</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Все <span>категории</span></h2>
+        </div>
+        <div class="categories-grid" id="categories-grid"></div>
+      </section>
+
+      <!-- FLASH SALE -->
+      <section class="flash-sale-section">
+        <div class="section">
+          <div class="section-header" style="flex-wrap: wrap; gap: 20px">
+            <div class="flash-sale-header">
+              <div class="flash-sale-title">
+                <span class="fire">🔥</span> Горячие скидки
+              </div>
+              <div class="countdown">
+                <div class="countdown-block">
+                  <div class="countdown-num" id="cd-hours">00</div>
+                  <div class="countdown-label">Часов</div>
+                </div>
+                <div class="countdown-sep">:</div>
+                <div class="countdown-block">
+                  <div class="countdown-num" id="cd-mins">00</div>
+                  <div class="countdown-label">Минут</div>
+                </div>
+                <div class="countdown-sep">:</div>
+                <div class="countdown-block">
+                  <div class="countdown-num" id="cd-secs">00</div>
+                  <div class="countdown-label">Секунд</div>
+                </div>
+              </div>
+            </div>
+            <button class="section-see-all" onclick="filterCategory('all')">
+              Все акции →
+            </button>
+          </div>
+          <div class="products-grid" id="flash-sale-grid"></div>
+        </div>
+      </section>
+
+      <!-- MAIN PRODUCTS -->
+      <section class="section" id="products-section">
+        <div class="section-header">
+          <h2 class="section-title" id="products-title">
+            Все <span>товары</span>
+          </h2>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <select
+              id="sort-select"
+              onchange="sortProducts()"
+              style="
+                background: var(--surface2);
+                border: 1px solid var(--border);
+                color: var(--text);
+                padding: 8px 14px;
+                border-radius: 8px;
+                font-size: 13px;
+                cursor: pointer;
+                font-family: Inter, sans-serif;
+              "
+            >
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Цена ↑</option>
+              <option value="price-desc">Цена ↓</option>
+              <option value="rating">По рейтингу</option>
+              <option value="name">По названию</option>
+            </select>
+            <button class="section-see-all" onclick="loadMore()">
+              Загрузить ещё →
+            </button>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="setTab(this, 'all')">
+            Все
+          </button>
+          <button class="tab-btn" onclick="setTab(this, 'new')">Новинки</button>
+          <button class="tab-btn" onclick="setTab(this, 'sale')">Скидки</button>
+          <button class="tab-btn" onclick="setTab(this, 'popular')">
+            Популярные
+          </button>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+        <div
+          id="load-more-area"
+          style="text-align: center; margin-top: 32px; display: none"
+        >
+          <button
+            onclick="loadMore()"
+            style="
+              padding: 14px 40px;
+              background: var(--surface2);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+              color: var(--text);
+              font-size: 14px;
+              font-weight: 600;
+              cursor: pointer;
+              transition: all 0.2s;
+              font-family: Inter, sans-serif;
+            "
+            onmouseover="this.style.borderColor = 'var(--accent)'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            Загрузить ещё товары
+          </button>
+        </div>
+      </section>
+
+      <!-- BRANDS -->
+      <section class="brands-section">
+        <div class="section-header">
+          <h2 class="section-title">Популярные <span>бренды</span></h2>
+        </div>
+        <div class="brands-row">
+          <div class="brand-logo" onclick="showToast('Apple', 'info')">
+            🍎 Apple
+          </div>
+          <div class="brand-logo" onclick="showToast('Samsung', 'info')">
+            📱 Samsung
+          </div>
+          <div class="brand-logo" onclick="showToast('Xiaomi', 'info')">
+            ⚡ Xiaomi
+          </div>
+          <div class="brand-logo" onclick="showToast('Sony', 'info')">
+            🎮 Sony
+          </div>
+          <div class="brand-logo" onclick="showToast('LG', 'info')">📺 LG</div>
+          <div class="brand-logo" onclick="showToast('Dell', 'info')">
+            💻 Dell
+          </div>
+          <div class="brand-logo" onclick="showToast('Lenovo', 'info')">
+            🖥️ Lenovo
+          </div>
+          <div class="brand-logo" onclick="showToast('HP', 'info')">🖨️ HP</div>
+          <div class="brand-logo" onclick="showToast('Dyson', 'info')">
+            🌀 Dyson
+          </div>
+          <div class="brand-logo" onclick="showToast('IKEA', 'info')">
+            🏠 IKEA
+          </div>
+          <div class="brand-logo" onclick="showToast('Bosch', 'info')">
+            🔧 Bosch
+          </div>
+          <div class="brand-logo" onclick="showToast('Huawei', 'info')">
+            📡 Huawei
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Почему <span>TechMart?</span></h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <div class="feature-title">Быстрая доставка</div>
+            <div class="feature-desc">
+              Доставка по всему Узбекистану за 1-3 дня. Бесплатно при заказе от
+              500 000 сум.
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-title">Безопасная оплата</div>
+            <div class="feature-desc">
+              SSL-шифрование, Payme, Click, Uzcard, Visa, Mastercard.
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <div class="feature-title">Гарантия качества</div>
+            <div class="feature-desc">
+              Только оригинальные товары от официальных поставщиков с гарантией.
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <div class="feature-title">Лёгкий возврат</div>
+            <div class="feature-desc">
+              14 дней на возврат без вопросов. Полный возврат средств.
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📞</div>
+            <div class="feature-title">Поддержка 24/7</div>
+            <div class="feature-desc">
+              Наша команда готова помочь в любое время суток.
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💳</div>
+            <div class="feature-title">Рассрочка 0%</div>
+            <div class="feature-desc">
+              Купи сейчас — плати потом. Рассрочка до 24 месяцев.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Отзывы <span>покупателей</span></h2>
+        </div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand-name">Tech<span>Mart</span></div>
+            <p class="footer-desc">
+              Крупнейший маркетплейс электроники, мебели и бытовой техники в
+              Узбекистане. Более 50 000 товаров с доставкой.
+            </p>
+            <div class="footer-socials">
+              <div
+                class="footer-social"
+                onclick="showToast('Telegram', 'info')"
+              >
+                ✈️
+              </div>
+              <div
+                class="footer-social"
+                onclick="showToast('Instagram', 'info')"
+              >
+                📸
+              </div>
+              <div class="footer-social" onclick="showToast('YouTube', 'info')">
+                ▶️
+              </div>
+              <div
+                class="footer-social"
+                onclick="showToast('Facebook', 'info')"
+              >
+                👤
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Каталог</div>
+            <ul class="footer-links">
+              <li>
+                <a href="#" onclick="filterCategory('phones')">Смартфоны</a>
+              </li>
+              <li>
+                <a href="#" onclick="filterCategory('laptops')">Ноутбуки</a>
+              </li>
+              <li>
+                <a href="#" onclick="filterCategory('tvs')">Телевизоры</a>
+              </li>
+              <li>
+                <a href="#" onclick="filterCategory('appliances')"
+                  >Бытовая техника</a
+                >
+              </li>
+              <li>
+                <a href="#" onclick="filterCategory('furniture')">Мебель</a>
+              </li>
+              <li><a href="#" onclick="filterCategory('gaming')">Игры</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Покупателям</div>
+            <ul class="footer-links">
+              <li><a href="#">Доставка и оплата</a></li>
+              <li><a href="#">Возврат товара</a></li>
+              <li><a href="#">Гарантия</a></li>
+              <li><a href="#">Рассрочка</a></li>
+              <li><a href="#">Бонусная программа</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Компания</div>
+            <ul class="footer-links">
+              <li><a href="#">О нас</a></li>
+              <li><a href="#">Вакансии</a></li>
+              <li><a href="#">Продавать на TechMart</a></li>
+              <li><a href="#">Реклама</a></li>
+              <li><a href="#">Контакты</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Контакты</div>
+            <ul class="footer-links">
+              <li><a href="#">📞 +998 90 001 95 86</a></li>
+              <li><a href="#">✉️ azizbeksabitov@gmail.com</a></li>
+              <li><a href="#">📍 Ташкент, пр. Yashnobad Rayon 3</a></li>
+              <li><a href="#">🕐 Пн-Вс: 9:00–22:00</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 TechMart. Все права защищены.</div>
+          <div class="footer-payment">
+            <div class="payment-icon">Payme</div>
+            <div class="payment-icon">Click</div>
+            <div class="payment-icon">Visa</div>
+            <div class="payment-icon">MC</div>
+            <div class="payment-icon">UzCard</div>
+            <div class="payment-icon">Humo</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
